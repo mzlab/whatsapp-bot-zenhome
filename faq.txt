@@ -1,0 +1,50 @@
+# FAQ - Preguntas Frecuentes
+
+## ¿Cuáles son los horarios de atención?
+Nuestro equipo de ventas atiende de lunes a viernes de 9:00 a 18:00 hrs y sábados de 10:00 a 14:00 hrs.
+El chatbot está disponible 24/7 para responder consultas.
+
+## ¿Cuáles son los métodos de pago?
+Aceptamos tarjetas de crédito y débito (Visa, Mastercard, American Express), transferencia bancaria,
+y pago en efectivo en sucursal.
+
+## ¿Hacen despacho a domicilio?
+Sí, realizamos despacho a todo el país. El costo depende de la región y el peso del pedido.
+Los pedidos superiores a $50.000 tienen despacho gratis a la Región Metropolitana.
+
+## ¿Cuál es el tiempo de entrega?
+- Región Metropolitana: 24 a 48 horas hábiles
+- Regiones: 3 a 5 días hábiles
+- Zonas extremas: 5 a 7 días hábiles
+
+## ¿Tienen garantía sus productos?
+Todos nuestros productos tienen garantía de 12 meses por defectos de fabricación.
+
+## ¿Cómo puedo hacer un cambio o devolución?
+Tienes hasta 30 días desde la compra para solicitar cambios o devoluciones.
+El producto debe estar en su empaque original y sin uso.
+
+## ¿Tienen sucursales físicas?
+Contamos con 3 sucursales:
+- Santiago Centro: Calle Ejemplo 123, piso 2
+- Providencia: Av. Ejemplo 456, local 10
+- Las Condes: Mall Ejemplo, local 205
+
+## ¿Cómo puedo hacer seguimiento de mi pedido?
+Una vez despachado, te enviamos un correo con el número de seguimiento.
+También puedes consultar en nuestra web con tu número de orden.
+
+---
+# Productos Destacados
+
+## Producto A - Plan Básico
+Precio: $29.990/mes
+Incluye: Hasta 5 usuarios, 10 GB almacenamiento, soporte por email.
+
+## Producto B - Plan Profesional  
+Precio: $59.990/mes
+Incluye: Hasta 20 usuarios, 50 GB almacenamiento, soporte prioritario 24/7.
+
+## Producto C - Plan Empresarial
+Precio: Consultar con vendedor
+Incluye: Usuarios ilimitados, almacenamiento personalizado, soporte dedicado, integración con sistemas propios.
