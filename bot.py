@@ -3,17 +3,21 @@ Lógica principal del bot: conversación, memoria, detección de leads.
 """
 
 import os
-import json
 from anthropic import Anthropic
 from knowledge_base import KnowledgeBase
-
-client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
 # Cuántos mensajes guardar por conversación
 MAX_HISTORY = 20
 
 # Umbral para considerar un lead calificado (1-10)
 LEAD_SCORE_THRESHOLD = 6
+
+DEFAULT_ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-6")
+FALLBACK_ANTHROPIC_MODELS = [
+    "claude-sonnet-4-6",
+    "claude-sonnet-4-5-20250929",
+    "claude-haiku-4-5-20251001",
+]
 
 
 SYSTEM_PROMPT = """Eres un asistente de atención al cliente amable, profesional y útil.
@@ -49,6 +53,46 @@ class ChatBot:
     def __init__(self):
         self.kb = KnowledgeBase()
         self.conversations: dict[str, list] = {}  # sender → historial
+        self.client = None
+
+    def _get_client(self):
+        """Inicializa Anthropic una sola vez con la API key actual del entorno."""
+        if self.client is not None:
+            return self.client
+
+        api_key = os.getenv("ANTHROPIC_API_KEY")
+        if not api_key:
+            raise RuntimeError("ANTHROPIC_API_KEY no está configurada")
+
+        self.client = Anthropic(api_key=api_key)
+        return self.client
+
+    def _create_with_model_fallback(self, system: str, messages: list) -> str:
+        """Intenta responder con el modelo configurado y cae a modelos alternativos si no existe."""
+        model_candidates = [DEFAULT_ANTHROPIC_MODEL] + [
+            m for m in FALLBACK_ANTHROPIC_MODELS if m != DEFAULT_ANTHROPIC_MODEL
+        ]
+        last_error = None
+
+        for model_name in model_candidates:
+            try:
+                response = self._get_client().messages.create(
+                    model=model_name,
+                    max_tokens=600,
+                    system=system,
+                    messages=messages,
+                )
+                return response.content[0].text
+            except Exception as e:
+                last_error = e
+                error_text = str(e)
+                # Si el modelo no existe para la cuenta, probar el siguiente.
+                if "not_found_error" in error_text or "model:" in error_text:
+                    print(f"[WARN] Modelo no disponible: {model_name}. Probando fallback...")
+                    continue
+                raise
+
+        raise RuntimeError(f"No se pudo usar ningún modelo Anthropic disponible: {last_error}")
 
     def get_history(self, sender: str) -> list:
         if sender not in self.conversations:
@@ -77,13 +121,10 @@ class ChatBot:
 
         # Llamar a Claude
         try:
-            response = client.messages.create(
-                model="claude-opus-4-5",
-                max_tokens=600,
+            full_response = self._create_with_model_fallback(
                 system=system,
-                messages=self.get_history(sender)
+                messages=self.get_history(sender),
             )
-            full_response = response.content[0].text
         except Exception as e:
             print(f"[ERROR] Claude API: {e}")
             return {
